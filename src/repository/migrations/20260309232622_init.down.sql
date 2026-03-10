@@ -1,0 +1,3 @@
+DROP TABLE IF EXISTS todo;
+DROP TABLE IF EXISTS app_user;
+

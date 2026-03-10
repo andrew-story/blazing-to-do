@@ -1,0 +1,11 @@
+[server]
+port=8080
+
+[postgres]
+max_conn=30
+idle_conn=5
+idle_time=60
+max_idle_time=120
+
+[jwt]
+expiration_time=3600

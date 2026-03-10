@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+
+  postgres:
+    image: mirror.gcr.io/library/postgres:16
+    container_name: postgres-rust-todo
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+
+    ports:
+      - "${DB_PORT}:5432"
+
+    volumes:
+      - postgres_data_rust_todo:/var/lib/postgresql/data
+
+
+
+volumes:
+  postgres_data_rust_todo:
